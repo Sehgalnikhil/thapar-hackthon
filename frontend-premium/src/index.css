@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-void: #0c1324;
+  --color-obsidian-low: #151b2d;
+  --color-obsidian-base: #191f31;
+  --color-obsidian-high: #23293c;
+  --color-obsidian-highest: #2e3447;
+
+  --color-accent-primary: #d0bcff;
+  --color-accent-secondary: #bcc7de;
+  --color-accent-tertiary: #dbb8ff;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --backdrop-blur-xs: 2px;
+
+  --shadow-glow: 0 0 50px -12px rgba(208, 188, 255, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian-void text-slate-200 font-body antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-sheet {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .glass-glow {
+    @apply shadow-glow;
+  }
+
+  .nav-btn {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5 text-slate-400 hover:text-white font-medium;
+  }
+
+  .nav-btn-active {
+    @apply bg-white/10 text-accent-primary;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-tr from-[#6a11cb] to-[#2575fc] text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg transition-all;
+    
+    &:hover {
+      @apply scale-[1.02] shadow-accent-primary/20;
+    }
+  }
+}
+

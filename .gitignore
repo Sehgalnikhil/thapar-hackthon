@@ -1,0 +1,29 @@
+# Environments
+venv/
+.env
+.env.local
+
+# Build outputs
+dist/
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data & Database
+data/
+*.faiss
+*.json
+!metadata.json.example
+
+# Logs
+*.log
+backend.log
+frontend.log
+streamlit.log
+
+# OS files
+.DS_Store
+Thumbs.db

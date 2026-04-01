@@ -1,0 +1,48 @@
+name: Generate Documentation
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install fastapi uvicorn streamlit openai faiss-cpu python-multipart pydantic requests python-dotenv
+
+    - name: Run Parser and Generate Docs
+        # This script runs the parser and generator on the repository itself
+      run: |
+        export PYTHONPATH=$PYTHONPATH:$(pwd)
+        python -c "
+        import json
+        import os
+        from parser.ast_parser import parse_codebase
+        from docs.generator import generate_markdown_docs
+
+        # Parse current repo
+        data = parse_codebase('.', output_file='data/parsed.json')
+        # Generate Markdown
+        generate_markdown_docs(data, 'data/docs')
+        print(f'Successfully generated docs for {len(data)} modules.')
+        "
+
+    - name: Commit and push if changed
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add data/
+        git diff-index --quiet HEAD || git commit -m "Update generated documentation" -a
+        git push || echo "No changes to push"
